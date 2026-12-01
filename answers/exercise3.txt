@@ -1,0 +1,10 @@
+$ docker start -i a1b2c3d4e5f6
+root@a1b2c3d4e5f6:/# apt-get update && apt-get -y install nano
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+...
+Setting up nano (7.2-2ubuntu0.1) ...
+root@a1b2c3d4e5f6:/# nano /usr/src/app/index.js
+root@a1b2c3d4e5f6:/# cat /usr/src/app/index.js
+console.log('Hello World')
+root@a1b2c3d4e5f6:/# exit
+exit

@@ -1,0 +1,30 @@
+$ docker compose -f todo-app/todo-backend/docker-compose.dev.yml exec mongo mongosh -u root -p example
+Current Mongosh Log ID: 674c5b2a0000000000000001
+Connecting to: mongodb://<credentials>@127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000
+Using MongoDB: 7.0.14
+test> show dbs
+admin         100.00 KiB
+config         12.00 KiB
+local          72.00 KiB
+the_database   40.00 KiB
+test> use the_database
+switched to db the_database
+the_database> show collections
+todos
+the_database> db.todos.find({})
+[
+  { _id: ObjectId('674c5b100000000000000001'), text: 'Write code', done: true },
+  { _id: ObjectId('674c5b100000000000000002'), text: 'Learn about containers', done: false }
+]
+the_database> db.todos.insertOne({ text: 'Increase the number of tools in my tool belt', done: false })
+{
+  acknowledged: true,
+  insertedId: ObjectId('674c5b300000000000000003')
+}
+the_database> db.todos.find({})
+[
+  { _id: ObjectId('674c5b100000000000000001'), text: 'Write code', done: true },
+  { _id: ObjectId('674c5b100000000000000002'), text: 'Learn about containers', done: false },
+  { _id: ObjectId('674c5b300000000000000003'), text: 'Increase the number of tools in my tool belt', done: false }
+]
+the_database> exit
